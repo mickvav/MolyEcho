@@ -87,6 +87,7 @@ kotlin {
             dependencies {
                 implementation(kotlin("test"))
                 implementation("junit:junit:4.13.2")
+                implementation(libs.mockk)
             }
         }
     }

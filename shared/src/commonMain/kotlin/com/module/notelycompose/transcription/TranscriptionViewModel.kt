@@ -63,8 +63,18 @@ class TranscriptionViewModel(
             serviceController.notifyTranscriptionPhaseTranscribing()
             _uiState.update { it.copy(isModelLoading = false) }
 
-            val transcriptionLanguage = preferencesRepository.getDefaultTranscriptionLanguage().first()
-                .ifBlank { "de" } // defensive: ensure non-empty language code
+            // Derive the transcription language from the selected model's type.
+            // For multilingual models (modelType == MULTILINGUAL_MODEL) we fall back to
+            // the user's stored language preference so existing behaviour is preserved.
+            // For all language-specific models we use the model's own language code
+            // so whisper.cpp produces output in the correct language regardless of what
+            // the user has stored as their "default language".
+            val transcriptionLanguage = if (modelFileName.modelType == com.module.notelycompose.modelDownloader.MULTILINGUAL_MODEL) {
+                preferencesRepository.getDefaultTranscriptionLanguage().first()
+                    .ifBlank { "de" }
+            } else {
+                modelFileName.modelType
+            }
             val segmenter = getSegmenter(transcriptionLanguage)
             transcriber.start(
                 filePath, transcriptionLanguage, onProgress = { progress ->
