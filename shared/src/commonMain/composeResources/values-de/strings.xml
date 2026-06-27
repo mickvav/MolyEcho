@@ -255,6 +255,20 @@
     <string name="model_label_german_accurate">🇩🇪 Deutsch – Genau</string>
 
     <string name="model_label_multilingual_extended">🌐 Mehrsprachig Erweitert</string>
+    <string name="model_label_english_accurate">🇬🇧 Englisch – Genau</string>
+    <string name="model_label_english_fast">🇬🇧 Englisch – Schnell</string>
+    <string name="model_label_russian_accurate">🇷🇺 Russisch – Genau</string>
+    <string name="model_label_russian_fast">🇷🇺 Russisch – Schnell</string>
+    <string name="model_label_french_accurate">🇫🇷 Französisch – Genau</string>
+    <string name="model_label_french_fast">🇫🇷 Französisch – Schnell</string>
+    <string name="model_label_italian_accurate">🇮🇹 Italienisch – Genau</string>
+    <string name="model_label_italian_fast">🇮🇹 Italienisch – Schnell</string>
+    <string name="model_label_spanish_accurate">🇪🇸 Spanisch – Genau</string>
+    <string name="model_label_spanish_fast">🇪🇸 Spanisch – Schnell</string>
+    <string name="model_label_ukrainian_accurate">🇺🇦 Ukrainisch – Genau</string>
+    <string name="model_label_ukrainian_fast">🇺🇦 Ukrainisch – Schnell</string>
+    <string name="model_label_irish_accurate">🇮🇪 Irisch – Genau</string>
+    <string name="model_label_irish_fast">🇮🇪 Irisch – Schnell</string>
     <!-- Transcription Screen Loading State -->
     <string name="transcription_loading_model">Spracherkennungsmodell wird geladen…</string>
     <string name="transcription_long_running_hint">Dein Text wird gerade erstellt. Du erhältst eine Benachrichtigung, sobald er fertig ist – die App kann in der Zwischenzeit minimiert werden.</string>

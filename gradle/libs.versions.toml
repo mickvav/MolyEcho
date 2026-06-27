@@ -36,7 +36,7 @@ kotlinxSerializationJson = "1.9.0"
 napier = "2.7.1"
 sqldelight = "1.5.5"
 kotlinx-coroutines = "1.10.2"
-
+mockk = "1.13.11"
 
 [libraries]
 
@@ -87,6 +87,9 @@ sqldelight-gradle-plugin = { group = "com.squareup.sqldelight", name = "gradle-p
 
 # Splash Screen
 core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
+
+# mockk
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

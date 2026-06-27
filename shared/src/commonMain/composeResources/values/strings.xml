@@ -245,16 +245,67 @@
     <string name="standard_model_setting_desc">Our model · High precision · ~990 MB</string>
     <string name="optimized_model_setting_desc">Maximum accuracy · For special use cases · ~1.6 GB</string>
     <string name="multilingual_model_setting_desc">Exceptionally fast · 50+ languages · ~465 MB</string>
+    <string name="english_fast_model_setting_desc">Fast · ~74 MB</string>
+    <string name="english_accurate_model_setting_desc">Accurate · ~1.6 GB</string>
+    <string name="russian_fast_model_setting_desc">Fast · ~474 MB</string>
+    <string name="russian_accurate_model_setting_desc">Accurate · ~1.03 GB</string>
+    <string name="french_fast_model_setting_desc">Fast · ~74 MB</string>
+    <string name="french_accurate_model_setting_desc">Accurate · ~1.03 GB</string>
+    <string name="italian_fast_model_setting_desc">Fast · ~74 MB</string>
+    <string name="italian_accurate_model_setting_desc">Accurate · ~1.03 GB</string>
+    <string name="spanish_fast_model_setting_desc">Fast · ~1.46 GB</string>
+    <string name="spanish_accurate_model_setting_desc">Accurate · ~1.62 GB</string>
+    <string name="ukrainian_fast_model_setting_desc">Fast · ~1.46 GB</string>
+    <string name="ukrainian_accurate_model_setting_desc">Accurate · ~2.95 GB</string>
+    <string name="irish_fast_model_setting_desc">Fast · ~1.03 GB</string>
+    <string name="irish_accurate_model_setting_desc">Accurate · ~1.62 GB</string>
     <string name="settings_model_selection">Model Selection</string>
     <string name="settings_model_selection_text">AI Model</string>
     <string name="settings_model_selection_description">Choose the model that best fits your needs</string>
     <!-- Model section labels and full model labels (replaces hardcoded strings in Kotlin) -->
     <string name="section_label_german">🇩🇪 German</string>
     <string name="section_label_multilingual">🌐 Multilingual</string>
+    <string name="section_label_english">🇬🇧 English</string>
+    <string name="section_label_russian">🇷🇺 Russian</string>
+    <string name="section_label_french">🇫🇷 French</string>
+    <string name="section_label_italian">🇮🇹 Italian</string>
+    <string name="section_label_spanish">🇪🇸 Spanish</string>
+    <string name="section_label_ukrainian">🇺🇦 Ukrainian</string>
+    <string name="section_label_irish">🇮🇪 Irish</string>
+
     <string name="model_label_german_quick">🇩🇪 German – Moly Optimized</string>
     <string name="model_label_german_accurate">🇩🇪 German – Accurate</string>
-
     <string name="model_label_multilingual_extended">🌐 Multilingual Extended</string>
+
+    <string name="model_label_english_accurate">🇬🇧 English – Accurate</string>
+    <string name="model_label_english_fast">🇬🇧 English – Fast</string>
+    <string name="model_label_russian_accurate">🇷🇺 Russian – Accurate</string>
+    <string name="model_label_russian_fast">🇷🇺 Russian – Fast</string>
+    <string name="model_label_french_accurate">🇫🇷 French – Accurate</string>
+    <string name="model_label_french_fast">🇫🇷 French – Fast</string>
+    <string name="model_label_italian_accurate">🇮🇹 Italian – Accurate</string>
+    <string name="model_label_italian_fast">🇮🇹 Italian – Fast</string>
+    <string name="model_label_spanish_accurate">🇪🇸 Spanish – Accurate</string>
+    <string name="model_label_spanish_fast">🇪🇸 Spanish – Fast</string>
+    <string name="model_label_ukrainian_accurate">🇺🇦 Ukrainian – Accurate</string>
+    <string name="model_label_ukrainian_fast">🇺🇦 Ukrainian – Fast</string>
+    <string name="model_label_irish_accurate">🇮🇪 Irish – Accurate</string>
+    <string name="model_label_irish_fast">🇮🇪 Irish – Fast</string>
+
+    <string name="speech_mode_english_accurate_subtitle">~1.62 GB · Highest accuracy · Large-v3-Turbo</string>
+    <string name="speech_mode_english_fast_subtitle">~74 MB · Ultra-fast · Tiny English-only</string>
+    <string name="speech_mode_russian_accurate_subtitle">~1.03 GB · Russian fine-tune · Large-v3 Q5_0</string>
+    <string name="speech_mode_russian_fast_subtitle">~474 MB · Russian fast podlodka-turbo</string>
+    <string name="speech_mode_french_accurate_subtitle">~1.03 GB · French fine-tune · Large-v3 Q5_0</string>
+    <string name="speech_mode_french_fast_subtitle">~74 MB · Lightweight · Tiny multilingual</string>
+    <string name="speech_mode_italian_accurate_subtitle">~1.03 GB · Distilled Italian model · Large-v3 Q5_0</string>
+    <string name="speech_mode_italian_fast_subtitle">~74 MB · Ultra-fast · Tiny multilingual</string>
+    <string name="speech_mode_spanish_accurate_subtitle">~1.62 GB · Forced to Spanish · Large-v3-Turbo</string>
+    <string name="speech_mode_spanish_fast_subtitle">~1.46 GB · Forced to Spanish · Medium multilingual</string>
+    <string name="speech_mode_ukrainian_accurate_subtitle">~2.95 GB · Forced to Ukrainian · Large-v3</string>
+    <string name="speech_mode_ukrainian_fast_subtitle">~1.46 GB · Forced to Ukrainian · Medium</string>
+    <string name="speech_mode_irish_accurate_subtitle">~1.62 GB · Forced to Irish · Large-v3-Turbo</string>
+    <string name="speech_mode_irish_fast_subtitle">~1.03 GB · Forced to Irish · Large-v3 Q5_0</string>
     <!-- Transcription Screen Loading State -->
     <string name="transcription_loading_model">Loading speech recognition model…</string>
     <string name="transcription_long_running_hint">Your text is being created. You will receive a notification when it\'s ready – the app can be minimized in the meantime.</string>

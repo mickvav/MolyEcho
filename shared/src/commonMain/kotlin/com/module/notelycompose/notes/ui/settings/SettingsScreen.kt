@@ -40,6 +40,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.module.notelycompose.modelDownloader.GERMAN_MODEL
+import com.module.notelycompose.modelDownloader.ENGLISH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.ENGLISH_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.RUSSIAN_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.RUSSIAN_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.FRENCH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.FRENCH_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.ITALIAN_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.ITALIAN_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.SPANISH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.SPANISH_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.UKRAINIAN_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.UKRAINIAN_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.IRISH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.IRISH_FAST_SELECTION
 import com.module.notelycompose.modelDownloader.MULTILINGUAL_EXTENDED_SELECTION
 import com.module.notelycompose.modelDownloader.NO_MODEL_SELECTION
 import com.module.notelycompose.modelDownloader.OPTIMIZED_MODEL_SELECTION
@@ -89,6 +103,35 @@ import de.molyecho.notlyvoice.resources.standard_model_setting_desc
 import de.molyecho.notlyvoice.resources.model_label_german_accurate
 import de.molyecho.notlyvoice.resources.model_label_german_quick
 import de.molyecho.notlyvoice.resources.model_label_multilingual_extended
+import de.molyecho.notlyvoice.resources.model_label_english_accurate
+import de.molyecho.notlyvoice.resources.model_label_english_fast
+import de.molyecho.notlyvoice.resources.model_label_russian_accurate
+import de.molyecho.notlyvoice.resources.model_label_russian_fast
+import de.molyecho.notlyvoice.resources.model_label_french_accurate
+import de.molyecho.notlyvoice.resources.model_label_french_fast
+import de.molyecho.notlyvoice.resources.model_label_italian_accurate
+import de.molyecho.notlyvoice.resources.model_label_italian_fast
+import de.molyecho.notlyvoice.resources.model_label_spanish_accurate
+import de.molyecho.notlyvoice.resources.model_label_spanish_fast
+import de.molyecho.notlyvoice.resources.model_label_ukrainian_accurate
+import de.molyecho.notlyvoice.resources.model_label_ukrainian_fast
+import de.molyecho.notlyvoice.resources.model_label_irish_accurate
+import de.molyecho.notlyvoice.resources.model_label_irish_fast
+import de.molyecho.notlyvoice.resources.english_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.english_accurate_model_setting_desc
+import de.molyecho.notlyvoice.resources.russian_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.russian_accurate_model_setting_desc
+import de.molyecho.notlyvoice.resources.french_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.french_accurate_model_setting_desc
+import de.molyecho.notlyvoice.resources.italian_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.italian_accurate_model_setting_desc
+import de.molyecho.notlyvoice.resources.spanish_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.spanish_accurate_model_setting_desc
+import de.molyecho.notlyvoice.resources.ukrainian_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.ukrainian_accurate_model_setting_desc
+import de.molyecho.notlyvoice.resources.irish_fast_model_setting_desc
+import de.molyecho.notlyvoice.resources.irish_accurate_model_setting_desc
+
 import androidx.compose.foundation.shape.CircleShape
 import com.module.notelycompose.notes.ui.theme.AccentTheme
 import de.molyecho.notlyvoice.resources.accent_color
@@ -821,11 +864,39 @@ private fun LanguageModelSelectionSection(
     val currentTitle = when (modelSavedSelection) {
         OPTIMIZED_MODEL_SELECTION                       -> stringResource(Res.string.model_label_german_accurate)
         MULTILINGUAL_EXTENDED_SELECTION                 -> stringResource(Res.string.model_label_multilingual_extended)
+        ENGLISH_FAST_SELECTION                          -> stringResource(Res.string.model_label_english_fast)
+        ENGLISH_ACCURATE_SELECTION                      -> stringResource(Res.string.model_label_english_accurate)
+        RUSSIAN_FAST_SELECTION                          -> stringResource(Res.string.model_label_russian_fast)
+        RUSSIAN_ACCURATE_SELECTION                      -> stringResource(Res.string.model_label_russian_accurate)
+        FRENCH_FAST_SELECTION                           -> stringResource(Res.string.model_label_french_fast)
+        FRENCH_ACCURATE_SELECTION                       -> stringResource(Res.string.model_label_french_accurate)
+        ITALIAN_FAST_SELECTION                          -> stringResource(Res.string.model_label_italian_fast)
+        ITALIAN_ACCURATE_SELECTION                      -> stringResource(Res.string.model_label_italian_accurate)
+        SPANISH_FAST_SELECTION                          -> stringResource(Res.string.model_label_spanish_fast)
+        SPANISH_ACCURATE_SELECTION                      -> stringResource(Res.string.model_label_spanish_accurate)
+        UKRAINIAN_FAST_SELECTION                        -> stringResource(Res.string.model_label_ukrainian_fast)
+        UKRAINIAN_ACCURATE_SELECTION                    -> stringResource(Res.string.model_label_ukrainian_accurate)
+        IRISH_FAST_SELECTION                            -> stringResource(Res.string.model_label_irish_fast)
+        IRISH_ACCURATE_SELECTION                        -> stringResource(Res.string.model_label_irish_accurate)
         else                                            -> stringResource(Res.string.model_label_german_quick)
     }
     val currentDesc = when (modelSavedSelection) {
         OPTIMIZED_MODEL_SELECTION                       -> stringResource(Res.string.optimized_model_setting_desc)
         MULTILINGUAL_EXTENDED_SELECTION                 -> stringResource(Res.string.multilingual_model_setting_desc)
+        ENGLISH_FAST_SELECTION                          -> stringResource(Res.string.english_fast_model_setting_desc)
+        ENGLISH_ACCURATE_SELECTION                      -> stringResource(Res.string.english_accurate_model_setting_desc)
+        RUSSIAN_FAST_SELECTION                          -> stringResource(Res.string.russian_fast_model_setting_desc)
+        RUSSIAN_ACCURATE_SELECTION                      -> stringResource(Res.string.russian_accurate_model_setting_desc)
+        FRENCH_FAST_SELECTION                           -> stringResource(Res.string.french_fast_model_setting_desc)
+        FRENCH_ACCURATE_SELECTION                       -> stringResource(Res.string.french_accurate_model_setting_desc)
+        ITALIAN_FAST_SELECTION                          -> stringResource(Res.string.italian_fast_model_setting_desc)
+        ITALIAN_ACCURATE_SELECTION                      -> stringResource(Res.string.italian_accurate_model_setting_desc)
+        SPANISH_FAST_SELECTION                          -> stringResource(Res.string.spanish_fast_model_setting_desc)
+        SPANISH_ACCURATE_SELECTION                      -> stringResource(Res.string.spanish_accurate_model_setting_desc)
+        UKRAINIAN_FAST_SELECTION                        -> stringResource(Res.string.ukrainian_fast_model_setting_desc)
+        UKRAINIAN_ACCURATE_SELECTION                    -> stringResource(Res.string.ukrainian_accurate_model_setting_desc)
+        IRISH_FAST_SELECTION                            -> stringResource(Res.string.irish_fast_model_setting_desc)
+        IRISH_ACCURATE_SELECTION                        -> stringResource(Res.string.irish_accurate_model_setting_desc)
         else                                            -> stringResource(Res.string.standard_model_setting_desc)
     }
 

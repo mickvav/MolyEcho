@@ -28,6 +28,20 @@ import com.module.notelycompose.modelDownloader.MULTILINGUAL_EXTENDED_SELECTION
 import com.module.notelycompose.modelDownloader.NO_MODEL_SELECTION
 import com.module.notelycompose.modelDownloader.OPTIMIZED_MODEL_SELECTION
 import com.module.notelycompose.modelDownloader.STANDARD_MODEL_SELECTION
+import com.module.notelycompose.modelDownloader.ENGLISH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.ENGLISH_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.RUSSIAN_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.RUSSIAN_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.FRENCH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.FRENCH_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.ITALIAN_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.ITALIAN_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.SPANISH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.SPANISH_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.UKRAINIAN_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.UKRAINIAN_FAST_SELECTION
+import com.module.notelycompose.modelDownloader.IRISH_ACCURATE_SELECTION
+import com.module.notelycompose.modelDownloader.IRISH_FAST_SELECTION
 import com.module.notelycompose.notes.ui.detail.DownloadModelDialog
 import com.module.notelycompose.notes.ui.detail.AndroidNoteTopBar
 import com.module.notelycompose.notes.ui.detail.IOSNoteTopBar
@@ -43,6 +57,42 @@ import de.molyecho.notlyvoice.resources.model_label_german_quick
 import de.molyecho.notlyvoice.resources.model_label_multilingual_extended
 import de.molyecho.notlyvoice.resources.section_label_german
 import de.molyecho.notlyvoice.resources.section_label_multilingual
+import de.molyecho.notlyvoice.resources.section_label_english
+import de.molyecho.notlyvoice.resources.section_label_russian
+import de.molyecho.notlyvoice.resources.section_label_french
+import de.molyecho.notlyvoice.resources.section_label_italian
+import de.molyecho.notlyvoice.resources.section_label_spanish
+import de.molyecho.notlyvoice.resources.section_label_ukrainian
+import de.molyecho.notlyvoice.resources.section_label_irish
+import de.molyecho.notlyvoice.resources.model_label_english_accurate
+import de.molyecho.notlyvoice.resources.model_label_english_fast
+import de.molyecho.notlyvoice.resources.model_label_russian_accurate
+import de.molyecho.notlyvoice.resources.model_label_russian_fast
+import de.molyecho.notlyvoice.resources.model_label_french_accurate
+import de.molyecho.notlyvoice.resources.model_label_french_fast
+import de.molyecho.notlyvoice.resources.model_label_italian_accurate
+import de.molyecho.notlyvoice.resources.model_label_italian_fast
+import de.molyecho.notlyvoice.resources.model_label_spanish_accurate
+import de.molyecho.notlyvoice.resources.model_label_spanish_fast
+import de.molyecho.notlyvoice.resources.model_label_ukrainian_accurate
+import de.molyecho.notlyvoice.resources.model_label_ukrainian_fast
+import de.molyecho.notlyvoice.resources.model_label_irish_accurate
+import de.molyecho.notlyvoice.resources.model_label_irish_fast
+import de.molyecho.notlyvoice.resources.speech_mode_english_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_english_fast_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_russian_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_russian_fast_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_french_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_french_fast_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_italian_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_italian_fast_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_spanish_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_spanish_fast_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_ukrainian_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_ukrainian_fast_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_irish_accurate_subtitle
+import de.molyecho.notlyvoice.resources.speech_mode_irish_fast_subtitle
+import de.molyecho.notlyvoice.resources.app_name
 import de.molyecho.notlyvoice.resources.manage_models_desc
 import de.molyecho.notlyvoice.resources.model_cannot_delete
 import de.molyecho.notlyvoice.resources.model_info_size
@@ -64,9 +114,23 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
-private const val MODE_GERMAN_QUICK = 0
-private const val MODE_GERMAN_ACCURATE = 1
-private const val MODE_MULTILINGUAL_EXTENDED = 3
+private const val MODE_GERMAN_QUICK = STANDARD_MODEL_SELECTION
+private const val MODE_GERMAN_ACCURATE = OPTIMIZED_MODEL_SELECTION
+private const val MODE_MULTILINGUAL_EXTENDED = MULTILINGUAL_EXTENDED_SELECTION
+private const val MODE_ENGLISH_ACCURATE = ENGLISH_ACCURATE_SELECTION
+private const val MODE_ENGLISH_FAST = ENGLISH_FAST_SELECTION
+private const val MODE_RUSSIAN_ACCURATE = RUSSIAN_ACCURATE_SELECTION
+private const val MODE_RUSSIAN_FAST = RUSSIAN_FAST_SELECTION
+private const val MODE_FRENCH_ACCURATE = FRENCH_ACCURATE_SELECTION
+private const val MODE_FRENCH_FAST = FRENCH_FAST_SELECTION
+private const val MODE_ITALIAN_ACCURATE = ITALIAN_ACCURATE_SELECTION
+private const val MODE_ITALIAN_FAST = ITALIAN_FAST_SELECTION
+private const val MODE_SPANISH_ACCURATE = SPANISH_ACCURATE_SELECTION
+private const val MODE_SPANISH_FAST = SPANISH_FAST_SELECTION
+private const val MODE_UKRAINIAN_ACCURATE = UKRAINIAN_ACCURATE_SELECTION
+private const val MODE_UKRAINIAN_FAST = UKRAINIAN_FAST_SELECTION
+private const val MODE_IRISH_ACCURATE = IRISH_ACCURATE_SELECTION
+private const val MODE_IRISH_FAST = IRISH_FAST_SELECTION
 
 data class ModelOption(
     val title: String,
@@ -88,18 +152,10 @@ fun ModelSelectionScreen(
 
     // currentMode is derived solely from modelSelection — decoupled from the transcription
     // language so that multilingual models can also produce German output.
-    val currentMode = when (modelSelection) {
-        OPTIMIZED_MODEL_SELECTION       -> MODE_GERMAN_ACCURATE
-        MULTILINGUAL_EXTENDED_SELECTION -> MODE_MULTILINGUAL_EXTENDED
-        else                            -> MODE_GERMAN_QUICK
-    }
+    val currentMode = modelSelection
 
-    var schnellReady by remember { mutableStateOf(false) }
-    var genauReady by remember { mutableStateOf(false) }
-    var multiExtendedReady by remember { mutableStateOf(false) }
-    var schnellSizeMB by remember { mutableStateOf(0L) }
-    var genauSizeMB by remember { mutableStateOf(0L) }
-    var multiExtendedSizeMB by remember { mutableStateOf(0L) }
+    val readyStates = remember { mutableStateMapOf<Int, Boolean>() }
+    val modelSizes = remember { mutableStateMapOf<Int, Long>() }
     var showManageModels by remember { mutableStateOf(false) }
     var isNavigating by remember { mutableStateOf(false) }
     var pendingDownloadMode by remember { mutableStateOf<Int?>(null) }
@@ -118,12 +174,21 @@ fun ModelSelectionScreen(
 
     LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
-            schnellReady = transcriber.doesModelExists("whisper-large-v3-turbo-german")
-            genauReady = transcriber.doesModelExists("ggml-large-v3-turbo-german.bin")
-            multiExtendedReady = transcriber.doesModelExists("ggml-small.bin")
-            schnellSizeMB = transcriber.getModelFileSizeBytes("whisper-large-v3-turbo-german") / 1024 / 1024
-            genauSizeMB = transcriber.getModelFileSizeBytes("ggml-large-v3-turbo-german.bin") / 1024 / 1024
-            multiExtendedSizeMB = transcriber.getModelFileSizeBytes("ggml-small.bin") / 1024 / 1024
+            val allModes = listOf(
+                MODE_GERMAN_QUICK, MODE_GERMAN_ACCURATE, MODE_MULTILINGUAL_EXTENDED,
+                MODE_ENGLISH_ACCURATE, MODE_ENGLISH_FAST,
+                MODE_RUSSIAN_ACCURATE, MODE_RUSSIAN_FAST,
+                MODE_FRENCH_ACCURATE, MODE_FRENCH_FAST,
+                MODE_ITALIAN_ACCURATE, MODE_ITALIAN_FAST,
+                MODE_SPANISH_ACCURATE, MODE_SPANISH_FAST,
+                MODE_UKRAINIAN_ACCURATE, MODE_UKRAINIAN_FAST,
+                MODE_IRISH_ACCURATE, MODE_IRISH_FAST
+            )
+            allModes.forEach { mode ->
+                val model = modelSelectionHelper.getModelBySelection(mode)
+                readyStates[mode] = transcriber.doesModelExists(model.name)
+                modelSizes[mode] = transcriber.getModelFileSizeBytes(model.name) / 1024 / 1024
+            }
         }
     }
 
@@ -131,25 +196,12 @@ fun ModelSelectionScreen(
         if (isNavigating) return
         isNavigating = true
         coroutineScope.launch {
-            // Save preference first — this is also the fallback if the download fails.
-            val selectionConstant = when (mode) {
-                MODE_GERMAN_QUICK          -> STANDARD_MODEL_SELECTION
-                MODE_GERMAN_ACCURATE       -> OPTIMIZED_MODEL_SELECTION
-                MODE_MULTILINGUAL_EXTENDED -> MULTILINGUAL_EXTENDED_SELECTION
-                else                       -> STANDARD_MODEL_SELECTION
-            }
-            preferencesRepository.setModelSelection(selectionConstant)
+            preferencesRepository.setModelSelection(mode)
 
-            val isReady = when (mode) {
-                MODE_GERMAN_QUICK          -> schnellReady
-                MODE_GERMAN_ACCURATE       -> genauReady
-                MODE_MULTILINGUAL_EXTENDED -> multiExtendedReady
-                else                       -> true
-            }
+            val isReady = readyStates[mode] ?: false
             if (isReady) {
                 navigateBack()
             } else {
-                // Model not yet downloaded — show confirmation dialog.
                 isNavigating = false
                 pendingDownloadMode = mode
             }
@@ -190,39 +242,133 @@ fun ModelSelectionScreen(
             // ── German models section ──────────────────────────────────────
             SectionLabel(text = stringResource(Res.string.section_label_german))
 
-            SpeechModeCard(
-                title = stringResource(Res.string.speech_mode_german_quick_title),
-                subtitle = stringResource(Res.string.speech_mode_german_quick_subtitle),
-                statusText = if (schnellReady) stringResource(Res.string.speech_mode_status_ready)
-                             else stringResource(Res.string.speech_mode_status_download),
-                statusReady = schnellReady,
-                isSelected = currentMode == MODE_GERMAN_QUICK,
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_GERMAN_QUICK, Res.string.model_label_german_quick, Res.string.speech_mode_german_quick_subtitle),
+                    Triple(MODE_GERMAN_ACCURATE, Res.string.model_label_german_accurate, Res.string.speech_mode_german_accurate_subtitle)
+                ),
                 accentColor = Color(0xFF1565C0),
-                onClick = { selectMode(MODE_GERMAN_QUICK) },
-                modifier = Modifier.padding(bottom = 12.dp)
+                onSelect = { selectMode(it) }
             )
 
-            SpeechModeCard(
-                title = stringResource(Res.string.speech_mode_german_accurate_title),
-                subtitle = stringResource(Res.string.speech_mode_german_accurate_subtitle),
-                statusText = if (genauReady) stringResource(Res.string.speech_mode_status_ready)
-                             else stringResource(Res.string.speech_mode_status_download),
-                statusReady = genauReady,
-                isSelected = currentMode == MODE_GERMAN_ACCURATE,
-                accentColor = Color(0xFF1565C0),
-                onClick = { selectMode(MODE_GERMAN_ACCURATE) },
-                modifier = Modifier.padding(bottom = 24.dp)
+            // ── English models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_english))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_ENGLISH_ACCURATE, Res.string.model_label_english_accurate, Res.string.speech_mode_english_accurate_subtitle),
+                    Triple(MODE_ENGLISH_FAST, Res.string.model_label_english_fast, Res.string.speech_mode_english_fast_subtitle)
+                ),
+                accentColor = Color(0xFF2E7D32),
+                onSelect = { selectMode(it) }
             )
+
+            // ── Russian models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_russian))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_RUSSIAN_ACCURATE, Res.string.model_label_russian_accurate, Res.string.speech_mode_russian_accurate_subtitle),
+                    Triple(MODE_RUSSIAN_FAST, Res.string.model_label_russian_fast, Res.string.speech_mode_russian_fast_subtitle)
+                ),
+                accentColor = Color(0xFFC62828),
+                onSelect = { selectMode(it) }
+            )
+
+            // ── French models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_french))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_FRENCH_ACCURATE, Res.string.model_label_french_accurate, Res.string.speech_mode_french_accurate_subtitle),
+                    Triple(MODE_FRENCH_FAST, Res.string.model_label_french_fast, Res.string.speech_mode_french_fast_subtitle)
+                ),
+                accentColor = Color(0xFF0D47A1),
+                onSelect = { selectMode(it) }
+            )
+
+            // ── Italian models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_italian))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_ITALIAN_ACCURATE, Res.string.model_label_italian_accurate, Res.string.speech_mode_italian_accurate_subtitle),
+                    Triple(MODE_ITALIAN_FAST, Res.string.model_label_italian_fast, Res.string.speech_mode_italian_fast_subtitle)
+                ),
+                accentColor = Color(0xFF2E7D32),
+                onSelect = { selectMode(it) }
+            )
+
+            // ── Spanish models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_spanish))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_SPANISH_ACCURATE, Res.string.model_label_spanish_accurate, Res.string.speech_mode_spanish_accurate_subtitle),
+                    Triple(MODE_SPANISH_FAST, Res.string.model_label_spanish_fast, Res.string.speech_mode_spanish_fast_subtitle)
+                ),
+                accentColor = Color(0xFFF9A825),
+                onSelect = { selectMode(it) }
+            )
+
+            // ── Ukrainian models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_ukrainian))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_UKRAINIAN_ACCURATE, Res.string.model_label_ukrainian_accurate, Res.string.speech_mode_ukrainian_accurate_subtitle),
+                    Triple(MODE_UKRAINIAN_FAST, Res.string.model_label_ukrainian_fast, Res.string.speech_mode_ukrainian_fast_subtitle)
+                ),
+                accentColor = Color(0xFF1565C0),
+                onSelect = { selectMode(it) }
+            )
+
+            // ── Irish models section ──────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
+            SectionLabel(text = stringResource(Res.string.section_label_irish))
+
+            ModelSection(
+                readyStates = readyStates,
+                currentMode = currentMode,
+                modes = listOf(
+                    Triple(MODE_IRISH_ACCURATE, Res.string.model_label_irish_accurate, Res.string.speech_mode_irish_accurate_subtitle),
+                    Triple(MODE_IRISH_FAST, Res.string.model_label_irish_fast, Res.string.speech_mode_irish_fast_subtitle)
+                ),
+                accentColor = Color(0xFF2E7D32),
+                onSelect = { selectMode(it) }
+            )
+
 
             // ── Multilingual section ───────────────────────────────────────
+            Spacer(modifier = Modifier.height(24.dp))
             SectionLabel(text = stringResource(Res.string.section_label_multilingual))
 
             SpeechModeCard(
                 title = stringResource(Res.string.speech_mode_multilingual_title),
                 subtitle = stringResource(Res.string.speech_mode_multilingual_subtitle),
-                statusText = if (multiExtendedReady) stringResource(Res.string.speech_mode_status_ready)
+                statusText = if (readyStates[MODE_MULTILINGUAL_EXTENDED] == true) stringResource(Res.string.speech_mode_status_ready)
                              else stringResource(Res.string.speech_mode_status_download),
-                statusReady = multiExtendedReady,
+                statusReady = readyStates[MODE_MULTILINGUAL_EXTENDED] == true,
                 isSelected = currentMode == MODE_MULTILINGUAL_EXTENDED,
                 accentColor = Color(0xFF546E7A),
                 onClick = { selectMode(MODE_MULTILINGUAL_EXTENDED) },
@@ -230,43 +376,21 @@ fun ModelSelectionScreen(
             )
 
             // ── Model management ──────────────────────────────────────────
-            val anyDeletable = schnellReady || genauReady || multiExtendedReady
+            val anyDeletable = readyStates.values.any { it }
             if (anyDeletable) {
                 ManageModelsSection(
                     showManageModels = showManageModels,
                     onToggle = { showManageModels = !showManageModels },
-                    schnellReady = schnellReady,
-                    schnellSizeMB = schnellSizeMB,
-                    genauReady = genauReady,
-                    genauSizeMB = genauSizeMB,
-                    multiExtendedReady = multiExtendedReady,
-                    multiExtendedSizeMB = multiExtendedSizeMB,
-                    onDeleteSchnell = {
+                    readyStates = readyStates,
+                    modelSizes = modelSizes,
+                    modelSelectionHelper = modelSelectionHelper,
+                    onDelete = { mode ->
                         coroutineScope.launch {
-                            transcriber.deleteModel("whisper-large-v3-turbo-german")
-                            schnellReady = false
-                            schnellSizeMB = 0L
-                            if (currentMode == MODE_GERMAN_QUICK) {
-                                preferencesRepository.setModelSelection(STANDARD_MODEL_SELECTION)
-                            }
-                        }
-                    },
-                    onDeleteGenau = {
-                        coroutineScope.launch {
-                            transcriber.deleteModel("ggml-large-v3-turbo-german.bin")
-                            genauReady = false
-                            genauSizeMB = 0L
-                            if (currentMode == MODE_GERMAN_ACCURATE) {
-                                preferencesRepository.setModelSelection(STANDARD_MODEL_SELECTION)
-                            }
-                        }
-                    },
-                    onDeleteMultiExtended = {
-                        coroutineScope.launch {
-                            transcriber.deleteModel("ggml-small.bin")
-                            multiExtendedReady = false
-                            multiExtendedSizeMB = 0L
-                            if (currentMode == MODE_MULTILINGUAL_EXTENDED) {
+                            val model = modelSelectionHelper.getModelBySelection(mode)
+                            transcriber.deleteModel(model.name)
+                            readyStates[mode] = false
+                            modelSizes[mode] = 0L
+                            if (currentMode == mode) {
                                 preferencesRepository.setModelSelection(STANDARD_MODEL_SELECTION)
                             }
                         }
@@ -277,13 +401,7 @@ fun ModelSelectionScreen(
     }
 
     pendingDownloadMode?.let { mode ->
-        val selectionConstant = when (mode) {
-            MODE_GERMAN_QUICK          -> STANDARD_MODEL_SELECTION
-            MODE_GERMAN_ACCURATE       -> OPTIMIZED_MODEL_SELECTION
-            MODE_MULTILINGUAL_EXTENDED -> MULTILINGUAL_EXTENDED_SELECTION
-            else                       -> STANDARD_MODEL_SELECTION
-        }
-        val model = modelSelectionHelper.getModelBySelection(selectionConstant)
+        val model = modelSelectionHelper.getModelBySelection(mode)
         DownloadModelDialog(
             transcriptionModel = model,
             onDownload = {
@@ -316,6 +434,30 @@ private fun SectionLabel(text: String) {
         color = LocalCustomColors.current.bodyContentColor,
         modifier = Modifier.padding(bottom = 10.dp)
     )
+}
+
+@Composable
+private fun ModelSection(
+    readyStates: Map<Int, Boolean>,
+    currentMode: Int,
+    modes: List<Triple<Int, org.jetbrains.compose.resources.StringResource, org.jetbrains.compose.resources.StringResource>>,
+    accentColor: Color,
+    onSelect: (Int) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        modes.forEach { (mode, titleRes, subtitleRes) ->
+            SpeechModeCard(
+                title = stringResource(titleRes),
+                subtitle = stringResource(subtitleRes),
+                statusText = if (readyStates[mode] == true) stringResource(Res.string.speech_mode_status_ready)
+                else stringResource(Res.string.speech_mode_status_download),
+                statusReady = readyStates[mode] == true,
+                isSelected = currentMode == mode,
+                accentColor = accentColor,
+                onClick = { onSelect(mode) }
+            )
+        }
+    }
 }
 
 @Composable
@@ -450,15 +592,10 @@ private fun SubOptionRow(
 private fun ManageModelsSection(
     showManageModels: Boolean,
     onToggle: () -> Unit,
-    schnellReady: Boolean,
-    schnellSizeMB: Long,
-    genauReady: Boolean,
-    genauSizeMB: Long,
-    multiExtendedReady: Boolean,
-    multiExtendedSizeMB: Long,
-    onDeleteSchnell: () -> Unit,
-    onDeleteGenau: () -> Unit,
-    onDeleteMultiExtended: () -> Unit
+    readyStates: Map<Int, Boolean>,
+    modelSizes: Map<Int, Long>,
+    modelSelectionHelper: ModelSelection,
+    onDelete: (Int) -> Unit
 ) {
     Column {
         Row(
@@ -499,28 +636,33 @@ private fun ManageModelsSection(
                     .padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                if (schnellReady) {
+                readyStates.filter { it.value }.keys.forEach { mode ->
+                    val model = modelSelectionHelper.getModelBySelection(mode)
+                    val labelRes = when (mode) {
+                        MODE_GERMAN_QUICK -> Res.string.model_label_german_quick
+                        MODE_GERMAN_ACCURATE -> Res.string.model_label_german_accurate
+                        MODE_MULTILINGUAL_EXTENDED -> Res.string.model_label_multilingual_extended
+                        MODE_ENGLISH_ACCURATE -> Res.string.model_label_english_accurate
+                        MODE_ENGLISH_FAST -> Res.string.model_label_english_fast
+                        MODE_RUSSIAN_ACCURATE -> Res.string.model_label_russian_accurate
+                        MODE_RUSSIAN_FAST -> Res.string.model_label_russian_fast
+                        MODE_FRENCH_ACCURATE -> Res.string.model_label_french_accurate
+                        MODE_FRENCH_FAST -> Res.string.model_label_french_fast
+                        MODE_ITALIAN_ACCURATE -> Res.string.model_label_italian_accurate
+                        MODE_ITALIAN_FAST -> Res.string.model_label_italian_fast
+                        MODE_SPANISH_ACCURATE -> Res.string.model_label_spanish_accurate
+                        MODE_SPANISH_FAST -> Res.string.model_label_spanish_fast
+                        MODE_UKRAINIAN_ACCURATE -> Res.string.model_label_ukrainian_accurate
+                        MODE_UKRAINIAN_FAST -> Res.string.model_label_ukrainian_fast
+                        MODE_IRISH_ACCURATE -> Res.string.model_label_irish_accurate
+                        MODE_IRISH_FAST -> Res.string.model_label_irish_fast
+                        else -> Res.string.app_name // fallback
+                    }
                     ModelManagementRow(
-                        name = stringResource(Res.string.model_label_german_quick),
-                        sizeMB = schnellSizeMB,
+                        name = stringResource(labelRes),
+                        sizeMB = modelSizes[mode] ?: 0L,
                         isDeletable = true,
-                        onDelete = onDeleteSchnell
-                    )
-                }
-                if (genauReady) {
-                    ModelManagementRow(
-                        name = stringResource(Res.string.model_label_german_accurate),
-                        sizeMB = genauSizeMB,
-                        isDeletable = true,
-                        onDelete = onDeleteGenau
-                    )
-                }
-                if (multiExtendedReady) {
-                    ModelManagementRow(
-                        name = stringResource(Res.string.model_label_multilingual_extended),
-                        sizeMB = multiExtendedSizeMB,
-                        isDeletable = true,
-                        onDelete = onDeleteMultiExtended
+                        onDelete = { onDelete(mode) }
                     )
                 }
             }
