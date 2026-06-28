@@ -1,3 +1,4 @@
+.vscode/*
 *.iml
 .gradle
 .idea
@@ -24,3 +25,6 @@ docs/
 
 # sherpa-onnx AAR (downloaded separately, see lib/libs/DOWNLOAD_AAR.md)
 lib/libs/*.aar
+
+# Termux git/openssh binaries (run scripts/fetch-native-tools.sh)
+shared/src/androidMain/assets/native-tools/

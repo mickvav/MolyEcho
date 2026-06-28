@@ -323,4 +323,16 @@
     <string name="share_import_preparing">Preparing audio file…</string>
     <string name="share_import_error_title">Import error</string>
     <string name="share_import_ok">OK</string>
+    <!-- GitHub Storage -->
+    <string name="github_storage_title">GitHub Storage</string>
+    <string name="github_storage_description">Configure a GitHub repository as a remote storage backend. Add the generated public key as a deployment key with write access.</string>
+    <string name="github_storage_repository">Repository</string>
+    <string name="github_storage_repository_hint">git@github.com:owner/repo.git</string>
+    <string name="github_storage_branch">Branch</string>
+    <string name="github_storage_branch_hint">main</string>
+    <string name="github_storage_generate_key_pair">Generate key pair</string>
+    <string name="github_storage_public_key">Public key</string>
+    <string name="github_storage_public_key_hint">Add this key in GitHub under Settings → Deploy keys for your repository.</string>
+    <string name="github_storage_copy_public_key">Copy public key</string>
+    <string name="github_storage_key_generation_failed">Failed to generate SSH key pair</string>
 </resources>

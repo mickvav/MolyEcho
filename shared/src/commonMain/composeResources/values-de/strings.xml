@@ -286,4 +286,16 @@
     <string name="share_import_preparing">Audiodatei wird vorbereitet…</string>
     <string name="share_import_error_title">Fehler beim Importieren</string>
     <string name="share_import_ok">OK</string>
+    <!-- GitHub Storage -->
+    <string name="github_storage_title">GitHub-Speicher</string>
+    <string name="github_storage_description">Konfiguriere ein GitHub-Repository als externen Speicher. Füge den generierten öffentlichen Schlüssel als Deployment Key mit Schreibzugriff hinzu.</string>
+    <string name="github_storage_repository">Repository</string>
+    <string name="github_storage_repository_hint">git@github.com:owner/repo.git</string>
+    <string name="github_storage_branch">Branch</string>
+    <string name="github_storage_branch_hint">main</string>
+    <string name="github_storage_generate_key_pair">Schlüsselpaar erzeugen</string>
+    <string name="github_storage_public_key">Öffentlicher Schlüssel</string>
+    <string name="github_storage_public_key_hint">Füge diesen Schlüssel in GitHub unter Einstellungen → Deploy keys für dein Repository hinzu.</string>
+    <string name="github_storage_copy_public_key">Öffentlichen Schlüssel kopieren</string>
+    <string name="github_storage_key_generation_failed">SSH-Schlüsselpaar konnte nicht erzeugt werden</string>
 </resources>
