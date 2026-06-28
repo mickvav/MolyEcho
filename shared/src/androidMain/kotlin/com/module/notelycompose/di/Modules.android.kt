@@ -18,7 +18,7 @@ import com.module.notelycompose.platform.Downloader
 import com.module.notelycompose.platform.Platform
 import com.module.notelycompose.platform.PlatformAudioPlayer
 import com.module.notelycompose.platform.PlatformUtils
-import com.module.notelycompose.modelDownloader.ModelDownloaderViewModel
+import com.module.notelycompose.github.SshKeyGenerator
 import com.module.notelycompose.platform.Transcriber
 import com.module.notelycompose.platform.dataStore
 import com.module.notelycompose.transcription.AndroidTranscriptionServiceController
@@ -49,6 +49,7 @@ actual val platformModule = module {
     single<Platform> { AndroidPlatform(get(named("AppVersion")), get()) }
     single { dataStore(get()) }
     single { PlatformUtils(get(), get(), get()) }
+    single { SshKeyGenerator(get()) }
     single { BrowserLauncher(get()) }
     single { AndroidPdfGenerator(get()) }
 

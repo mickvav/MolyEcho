@@ -27,6 +27,10 @@ class PreferencesRepository(
         private val KEY_BODY_TEXT_SIZE = floatPreferencesKey("body_text_size")
         private val KEY_MODEL_SELECTION = intPreferencesKey("model_selection")
         private val KEY_ACCENT_THEME = stringPreferencesKey("accent_theme")
+        private val KEY_GITHUB_REPOSITORY_URL = stringPreferencesKey("github_repository_url")
+        private val KEY_GITHUB_BRANCH = stringPreferencesKey("github_branch")
+        private val KEY_GITHUB_SSH_PUBLIC_KEY = stringPreferencesKey("github_ssh_public_key")
+        private val KEY_GITHUB_SSH_PRIVATE_KEY_PATH = stringPreferencesKey("github_ssh_private_key_path")
     }
 
     suspend fun hasCompletedOnboarding(): Boolean {
@@ -98,6 +102,46 @@ class PreferencesRepository(
     suspend fun setAccentTheme(accent: String) {
         dataStore.edit { prefs ->
             prefs[KEY_ACCENT_THEME] = accent
+        }
+    }
+
+    fun getGitHubRepositoryUrl(): Flow<String> = dataStore.data.map { prefs ->
+        prefs[KEY_GITHUB_REPOSITORY_URL] ?: ""
+    }
+
+    suspend fun setGitHubRepositoryUrl(url: String) {
+        dataStore.edit { prefs ->
+            prefs[KEY_GITHUB_REPOSITORY_URL] = url
+        }
+    }
+
+    fun getGitHubBranch(): Flow<String> = dataStore.data.map { prefs ->
+        prefs[KEY_GITHUB_BRANCH] ?: "main"
+    }
+
+    suspend fun setGitHubBranch(branch: String) {
+        dataStore.edit { prefs ->
+            prefs[KEY_GITHUB_BRANCH] = branch
+        }
+    }
+
+    fun getGitHubSshPublicKey(): Flow<String> = dataStore.data.map { prefs ->
+        prefs[KEY_GITHUB_SSH_PUBLIC_KEY] ?: ""
+    }
+
+    suspend fun setGitHubSshPublicKey(publicKey: String) {
+        dataStore.edit { prefs ->
+            prefs[KEY_GITHUB_SSH_PUBLIC_KEY] = publicKey
+        }
+    }
+
+    fun getGitHubSshPrivateKeyPath(): Flow<String> = dataStore.data.map { prefs ->
+        prefs[KEY_GITHUB_SSH_PRIVATE_KEY_PATH] ?: ""
+    }
+
+    suspend fun setGitHubSshPrivateKeyPath(path: String) {
+        dataStore.edit { prefs ->
+            prefs[KEY_GITHUB_SSH_PRIVATE_KEY_PATH] = path
         }
     }
 

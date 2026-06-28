@@ -213,6 +213,10 @@ fun SettingsScreen(
             }
 
             item {
+                GitHubStorageSection()
+            }
+
+            item {
                 AccessibilitySection(
                     navigateToSettingsText = navigateToSettingsText,
                     bodyTextSize = bodyTextSize
