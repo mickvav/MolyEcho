@@ -61,10 +61,17 @@ fun GitHubStorageSection(
     val repositoryUrl by preferencesRepository.getGitHubRepositoryUrl().collectAsState("")
     val branch by preferencesRepository.getGitHubBranch().collectAsState("main")
     val publicKey by preferencesRepository.getGitHubSshPublicKey().collectAsState("")
+    val privateKeyPath by preferencesRepository.getGitHubSshPrivateKeyPath().collectAsState("")
     val coroutineScope = rememberCoroutineScope()
     var isGenerating by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val keyGenerationFailed = stringResource(Res.string.github_storage_key_generation_failed)
+
+    LaunchedEffect(privateKeyPath) {
+        if (privateKeyPath.isNotBlank()) {
+            sshKeyGenerator.ensureConfigured(privateKeyPath)
+        }
+    }
 
     Column {
         Text(

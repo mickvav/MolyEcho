@@ -124,6 +124,24 @@ sqldelight {
         sourceFolders = listOf("sqldelight")
     }
 }
+
+val nativeToolsAssetDir = layout.projectDirectory.dir("src/androidMain/assets/native-tools")
+val fetchNativeTools = tasks.register<Exec>("fetchNativeTools") {
+    group = "setup"
+    description = "Download Termux git and openssh binaries for Android ABIs"
+    workingDir = rootProject.layout.projectDirectory.asFile
+    commandLine("bash", "scripts/fetch-native-tools.sh")
+    inputs.file(rootProject.layout.projectDirectory.file("scripts/fetch-native-tools.sh"))
+    outputs.dir(nativeToolsAssetDir)
+    onlyIf {
+        !nativeToolsAssetDir.asFile.resolve("arm64-v8a/VERSION").isFile
+    }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(fetchNativeTools)
+}
+
 android {
     namespace = "de.molyecho.notlyvoice.android"
     compileSdk = libs.versions.android.compileSdk.get().toInt()

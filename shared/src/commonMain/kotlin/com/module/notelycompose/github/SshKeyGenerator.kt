@@ -7,4 +7,5 @@ data class SshKeyPairResult(
 
 expect class SshKeyGenerator {
     suspend fun generateKeyPair(): Result<SshKeyPairResult>
+    suspend fun ensureConfigured(privateKeyPath: String)
 }
